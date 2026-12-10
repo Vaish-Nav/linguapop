@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+/* playful-pop theme — original tokens for chunky, bouncy, game-like learning UI.
+   Inspired by the "tactile press" style of language-learning apps; colors are our own. */
+
+
+@theme {
+  --font-pop: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+
+  --color-pop-green: #4cc417;
+  --color-pop-green-dark: #3a9e0f;
+  --color-pop-green-soft: #e3f8d4;
+  --color-pop-blue: #22a7f0;
+  --color-pop-blue-dark: #1688c7;
+  --color-pop-blue-soft: #dcf2ff;
+  --color-pop-red: #ff4b5c;
+  --color-pop-red-dark: #e0283b;
+  --color-pop-red-soft: #ffe1e4;
+  --color-pop-yellow: #ffc21a;
+  --color-pop-yellow-dark: #e39d00;
+  --color-pop-orange: #ff8f1f;
+  --color-pop-orange-dark: #e06f00;
+  --color-pop-purple: #9b6bff;
+  --color-pop-purple-dark: #7a48e6;
+  --color-pop-ink: #3c3c3c;
+  --color-pop-muted: #8a8a8a;
+  --color-pop-line: #e5e5e5;
+  --color-pop-line-dark: #cfcfcf;
+
+  --animate-pop-wiggle: pop-wiggle 0.45s ease-in-out;
+  @keyframes pop-wiggle {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+}
+
+.font-pop { font-family: var(--font-pop); }
+
+@theme {
+  --color-brand: #8b5cf6;
+  --color-brand-dark: #6d3fe0;
+  --color-brand-soft: #efe7ff;
+  --color-pop-pink: #ff6fb1;
+  --color-pop-pink-dark: #e0468f;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-pop);
+  color: var(--color-pop-ink);
+  background: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--color-pop-blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
